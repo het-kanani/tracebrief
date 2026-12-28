@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.log
+.env*
+*.json
+!package.json
+*.pdf
+*.har
+*.pcap*
+*.zip
+*.pem
+tracebrief-report*.md
+private/
+reports/

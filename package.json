@@ -1,0 +1,11 @@
+{
+  "name": "tracebrief",
+  "version": "1.0.0",
+  "description": "Offline pentest finding reviews, CVSS 3.1 scoring and report generation.",
+  "private": true,
+  "scripts": {
+    "test": "node --check src/app.js && node --test",
+    "sample": "node cli.js sample"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Tracebrief · Pentest workspace</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="icon" href="src/mark.svg">
+  <script defer src="src/core.js"></script>
+  <script defer src="src/sample.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img src="src/mark.svg" width="34" height="34" alt="">Tracebrief</div>
+    <span class="local"><i data-icon="lock"></i> Offline workspace</span>
+    <div class="actions">
+      <button id="new"><i data-icon="plus"></i>New workspace</button>
+      <button id="import"><i data-icon="upload"></i>Import</button>
+      <button id="save" class="outline"><i data-icon="save"></i>Save JSON</button>
+    </div>
+    <input hidden id="file" type="file" accept=".json,application/json">
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Pentest engagement <span id="badge">Demo</span></div>
+      <div class="line"><h1 id="name"></h1><button id="edit" aria-label="Edit engagement" title="Edit engagement"><i data-icon="pen"></i></button></div>
+      <p id="scope"></p>
+    </div>
+    <div class="actions">
+      <button class="outline" id="export"><i data-icon="download"></i>Export report</button>
+      <button class="primary" id="add"><i data-icon="plus"></i>Add finding</button>
+    </div>
+  </section>
+  <section id="stats" aria-label="Engagement statistics"></section>
+  <nav aria-label="Views">
+    <button data-view="findings"><i data-icon="list"></i>Findings</button>
+    <button data-view="history"><i data-icon="clock"></i>Review log</button>
+    <button data-view="preview"><i data-icon="file"></i>Report preview</button>
+  </nav>
+  <section id="findings" class="split">
+    <div class="panel list">
+      <div class="filters">
+        <label class="search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search findings…" aria-label="Search findings"></label>
+        <select id="severity" aria-label="Severity"><option value="">All severities</option></select>
+        <select id="status" aria-label="Status"><option value="">All statuses</option></select>
+      </div>
+      <div class="row columns"><span>Finding</span><span>CVSS</span><span>Status</span></div>
+      <div id="rows"></div>
+      <div id="total"></div>
+    </div>
+    <article id="detail" class="panel"></article>
+  </section>
+  <section id="history" class="panel" hidden></section>
+  <section id="preview" class="panel" hidden></section>
+  <footer><i data-icon="lock"></i><span id="storage">Changes stay in this tab. Save a JSON file before leaving.</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+  <form id="editor">
+    <div class="line"><h2 id="heading"></h2><button type="button" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="fields"></div>
+    <p id="error" role="alert"></p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button id="submit" class="primary">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
